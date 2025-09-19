@@ -1,0 +1,100 @@
+🧩 The Idea of a Keyed Transposition Cipher
+
+You split your text into blocks of equal size.
+
+You then rearrange letters inside each block according to a permutation key.
+
+The key tells you in what order to rearrange.
+
+👉 Example:
+Text = HELLOPYTHON, Key = 3 1 2
+
+Split into blocks of size 3 → HEL, LOP, YTH, ONX (X is padding).
+
+Apply key 3 1 2 → means: take 3rd letter, then 1st, then 2nd.
+
+HEL → LHE
+
+LOP → PLO
+
+etc.
+
+Final encrypted = LHEPLOYHTONX.
+
+-------------------------📌 keyed_transposition.py
+
+This file has functions for encryption/decryption.
+
+encrypt(plain_text, key)
+
+Removes spaces from text
+
+Pads with X so text fits into full blocks
+
+Loops over each block → rearranges letters using the key
+
+Joins all blocks into the final cipher text
+
+decrypt(cipher_text, key)
+
+Makes the inverse of the key (so we can reverse the process)
+
+Loops over blocks, rearranges back into original order
+
+Removes padding X at the end
+
+validate_key(key)
+
+Checks if the key is a proper permutation of [1..n].
+
+Example: [3,1,2] ✅ valid
+
+[1,4,2,5] ❌ invalid if text length = 7
+
+----------------------📌 main.py
+
+This is the interactive program.
+
+Steps:
+
+Input text from user → "dev ozam"
+
+Spaces removed → "devozam" → length = 7.
+
+Show text length → 7
+
+Suggest valid block sizes
+
+It calculates divisors of length.
+
+For 7 → only [7].
+
+If text length = 10 → [2, 5, 10].
+
+Show example keys for each valid block size
+
+e.g. for size 7 → 1 2 3 4 5 6 7
+
+User enters their own key
+
+If you typed 1 4 2 5 → ❌ invalid (length mismatch).
+
+Must be a 7-number key for text length = 7.
+
+Validate key → program checks if correct permutation.
+
+Encrypt → shows encrypted text.
+
+Decrypt → shows original back.
+
+-=-------------------------simple main.py
+
+It imports your cipher functions (encrypt and decrypt).
+
+It asks you to enter a message (plain text).
+
+It asks you to enter a key (numbers showing how to shuffle letters).
+
+It then uses the module to encrypt your message and shows the result.
+
+Finally, it uses the same key to decrypt the encrypted text and shows the original message back.
